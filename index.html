@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Catálogo musical de Jhojan Vega.">
+  <title>Jhojan Vega | Catálogo Musical</title>
+  <style>
+    :root { --fondo:#0b0d17; --superficie:#151827; --texto:#f8f8fc; --suave:#b8bed1; --acento:#b79aff; --borde:rgba(255,255,255,.1); --sombra:0 18px 50px rgba(0,0,0,.25); }
+    * { box-sizing:border-box; } html { scroll-behavior:smooth; }
+    body { margin:0; min-width:320px; color:var(--texto); font-family:Arial,Helvetica,sans-serif; background:radial-gradient(circle at 10% 0%,#302159 0,transparent 31rem),radial-gradient(circle at 95% 35%,#182e50 0,transparent 28rem),var(--fondo); }
+    .contenedor { width:min(100% - 2rem,1120px); margin:auto; }
+    /* Fotografía principal suministrada en la carpeta imag22. */
+    .portada { display:grid; grid-template-columns:auto 1fr; align-items:center; gap:clamp(1.5rem,5vw,4rem); min-height:430px; padding:4rem 0; }
+    .foto-portada { display:grid; width:clamp(160px,27vw,300px); aspect-ratio:1; place-items:center; overflow:hidden; border:1px solid var(--borde); border-radius:50%; background:linear-gradient(135deg,#2d2451,#151827); box-shadow:var(--sombra); }
+    .foto-portada img { width:100%; height:100%; object-fit:cover; }
+    .etiqueta { margin:0 0 .8rem; color:var(--acento); font-size:.78rem; font-weight:bold; letter-spacing:.16em; } h1,h2,h3,p { margin-top:0; } h1 { margin-bottom:.55rem; font-size:clamp(2.5rem,8vw,5.5rem); line-height:1; } .subtitulo { margin:0; color:var(--suave); font-size:clamp(1.15rem,3vw,1.5rem); }
+    main { padding-bottom:2rem; } .seccion { margin-bottom:3.5rem; } .cabecera-seccion { margin-bottom:1.4rem; } h2 { margin-bottom:.5rem; font-size:clamp(1.75rem,4vw,2.4rem); } .descripcion { margin-bottom:0; color:var(--suave); line-height:1.6; }
+    /* Tarjetas y reproductores de audio locales. */
+    .rejilla-canciones,.rejilla-videos { display:grid; grid-template-columns:repeat(3,1fr); gap:1.25rem; } .tarjeta-cancion { padding:1.25rem; border:1px solid var(--borde); border-radius:18px; background:rgba(21,24,39,.88); box-shadow:var(--sombra); }
+    .caratula-cancion { width:100%; aspect-ratio:16/8; margin:0 0 1.2rem; overflow:hidden; border-radius:12px; background:var(--superficie); } .caratula-cancion img { display:block; width:100%; height:100%; object-fit:cover; } .encabezado-cancion { margin-bottom:1.2rem; } h3 { margin-bottom:0; font-size:1.05rem; line-height:1.35; }
+    .ecualizador { display:flex; align-items:end; height:22px; gap:3px; margin:0 0 1rem; } .ecualizador span { width:4px; height:35%; border-radius:99px; background:var(--acento); animation:pulso 1s ease-in-out infinite alternate; } .ecualizador span:nth-child(2){height:75%;animation-delay:.2s}.ecualizador span:nth-child(3){height:45%;animation-delay:.4s}.ecualizador span:nth-child(4){height:90%;animation-delay:.1s}.ecualizador span:nth-child(5){height:55%;animation-delay:.3s}.ecualizador span:nth-child(6){height:30%;animation-delay:.5s}@keyframes pulso{to{transform:scaleY(.35)}}
+    iframe { display:block; width:100%; border:0; } .audio-local { display:block; width:100%; }
+    /* Videos incorporados mediante el reproductor oficial de YouTube. */
+    .tarjeta-video { overflow:hidden; border:1px solid var(--borde); border-radius:16px; background:var(--superficie); box-shadow:var(--sombra); } .video { aspect-ratio:16/9; height:auto; } .titulo-video { margin:0; padding:1rem; font-size:1rem; }
+    .redes { display:flex; flex-wrap:wrap; gap:.8rem; } .boton-red { padding:.85rem 1.1rem; border:1px solid var(--borde); border-radius:10px; color:#fff; font-weight:bold; text-decoration:none; transition:transform .2s ease,filter .2s ease; } .boton-red:hover,.boton-red:focus-visible { transform:translateY(-3px); filter:brightness(1.12); }.facebook{background:#1877f2}.instagram{background:linear-gradient(135deg,#833ab4,#fd1d1d,#fcb045)}.tiktok{background:#111;box-shadow:inset 2px 0 #25f4ee,inset -2px 0 #fe2c55}
+    footer { padding:2rem 1rem; border-top:1px solid var(--borde); color:var(--suave); font-size:.9rem; text-align:center; }
+    @media(max-width:850px){.rejilla-canciones,.rejilla-videos{grid-template-columns:repeat(2,1fr)}.rejilla-canciones .tarjeta-cancion:last-child,.rejilla-videos .tarjeta-video:last-child{grid-column:1/-1;width:calc(50% - .625rem);justify-self:center}} @media(max-width:600px){.portada{grid-template-columns:1fr;min-height:0;padding:3.5rem 0;text-align:center}.foto-portada{margin:auto}.rejilla-canciones,.rejilla-videos{grid-template-columns:1fr}.rejilla-canciones .tarjeta-cancion:last-child,.rejilla-videos .tarjeta-video:last-child{grid-column:auto;width:auto}.redes .boton-red{width:100%;text-align:center}} @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.ecualizador span{animation:none}.boton-red{transition:none}}
+  </style>
+</head>
+<body>
+  <header class="contenedor portada">
+    <div class="foto-portada"><img src="imag22/portada%2022%20.png" alt="Jhojan Vega"></div>
+    <div><p class="etiqueta">JHOJAN VEGA CLOUD</p><h1>Jhojan Vega</h1><p class="subtitulo">Catálogo Musical</p></div>
+  </header>
+  <main class="contenedor">
+    <section class="seccion" aria-labelledby="canciones-titulo">
+      <div class="cabecera-seccion"><p class="etiqueta">MÚSICA</p><h2 id="canciones-titulo">Canciones</h2><p class="descripcion">Escucha las publicaciones disponibles en Spotify.</p></div>
+      <div class="rejilla-canciones">
+        <article class="tarjeta-cancion"><figure class="caratula-cancion"><img src="imag22/la%20ley%20de%20la%20vida%20.jpg" alt="Carátula de La Ley de la Vida"></figure><div class="encabezado-cancion"><h3>La Ley de la Vida</h3></div><div class="ecualizador" aria-label="Animación decorativa de ecualizador"><span></span><span></span><span></span><span></span><span></span><span></span></div><audio class="audio-local" controls preload="metadata" data-local-track><source src="audios/LA%20LEY%20DE%20LA%20VIDA.mp3" type="audio/mpeg">Tu navegador no admite el elemento de audio.</audio></article>
+        <article class="tarjeta-cancion"><figure class="caratula-cancion"><img src="imag22/cenizas%20mojadas.jpg" alt="Carátula de Cenizas Mojadas"></figure><div class="encabezado-cancion"><h3>Cenizas Mojadas</h3></div><div class="ecualizador" aria-label="Animación decorativa de ecualizador"><span></span><span></span><span></span><span></span><span></span><span></span></div><audio class="audio-local" controls preload="metadata" data-local-track><source src="audios/CENISAS%20MOJADAS%20.mp3" type="audio/mpeg">Tu navegador no admite el elemento de audio.</audio></article>
+        <article class="tarjeta-cancion"><figure class="caratula-cancion"><img src="imag22/angel%20de%20amor%20.jpg" alt="Carátula de Ángel de Amor"></figure><div class="encabezado-cancion"><h3>Ángel de Amor</h3></div><div class="ecualizador" aria-label="Animación decorativa de ecualizador"><span></span><span></span><span></span><span></span><span></span><span></span></div><audio class="audio-local" controls preload="metadata" data-local-track><source src="audios/Angel%20de%20%20Amor%20.mp3" type="audio/mpeg">Tu navegador no admite el elemento de audio.</audio></article>
+      </div>
+    </section>
+    <section class="seccion" aria-labelledby="videos-titulo">
+      <div class="cabecera-seccion"><p class="etiqueta">AUDIOVISUAL</p><h2 id="videos-titulo">Videos</h2><p class="descripcion">Videos publicados en YouTube.</p></div>
+      <div class="rejilla-videos">
+        <article class="tarjeta-video"><iframe class="video" title="Video de YouTube: La Ley de la Vida" src="https://www.youtube.com/embed/8EE6pGTmW1A" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe><h3 class="titulo-video">La Ley de la Vida</h3></article>
+        <article class="tarjeta-video"><iframe class="video" title="Video de YouTube: Cenizas Mojadas" src="https://www.youtube.com/embed/Rg3z5V7_5yk" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe><h3 class="titulo-video">Cenizas Mojadas</h3></article>
+        <article class="tarjeta-video"><iframe class="video" title="Video de YouTube: Ángel de Amor" src="https://www.youtube.com/embed/ffnVPIfU7Rc" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe><h3 class="titulo-video">Ángel de Amor</h3></article>
+      </div>
+    </section>
+    <section class="seccion" aria-labelledby="redes-titulo">
+      <div class="cabecera-seccion"><p class="etiqueta">COMUNIDAD</p><h2 id="redes-titulo">Redes Sociales</h2><p class="descripcion">Sigue los perfiles oficiales.</p></div>
+      <nav class="redes" aria-label="Redes sociales de Jhojan Vega"><a class="boton-red facebook" href="https://www.facebook.com/dinastiiavallenata/" target="_blank" rel="noopener noreferrer">Facebook</a><a class="boton-red instagram" href="https://www.instagram.com/jhojanvega_compositor/?ref=xav_igxfb_comet_ig_bookmark_mega_menu_launch" target="_blank" rel="noopener noreferrer">Instagram</a><a class="boton-red tiktok" href="https://www.tiktok.com/@jhojan_vega_musica" target="_blank" rel="noopener noreferrer">TikTok</a></nav>
+    </section>
+  </main>
+  <footer>Jhojan Vega Cloud · Catálogo Musical</footer>
+  <script>
+    document.querySelectorAll('[data-local-track]').forEach((audio) => {
+      audio.addEventListener('play', () => {
+        document.querySelectorAll('[data-local-track]').forEach((otherAudio) => {
+          if (otherAudio !== audio) otherAudio.pause();
+        });
+      });
+      audio.addEventListener('pause', () => {
+        if (!audio.ended) audio.currentTime = 0;
+      });
+    });
+  </script>
+</body>
+</html>
